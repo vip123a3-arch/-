@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة أكاديمية النخبة التعليمية</title>
+    <!-- خط Cairo العصري -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- مكتبة الأيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg-main: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* الهيدر على غرار المنصات الكبرى */
+        header {
+            background: #ffffff;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--primary);
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-badge {
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            border: 1px solid #bfdbfe;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            width: 100%;
+            flex: 1;
+        }
+
+        /* بانر ترحيبي احترافي */
+        .platform-banner {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 16px;
+            margin-bottom: 35px;
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.3);
+        }
+
+        .platform-banner h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .platform-banner p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* شبكة الكورسات والمواد */
+        .grid-courses {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .course-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px -5px rgba(0,0,0,0.08);
+            border-color: var(--primary);
+        }
+
+        .course-header {
+            background: #f1f5f9;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .course-header i {
+            font-size: 40px;
+            color: var(--primary);
+        }
+
+        .course-body {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .course-body h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .course-body p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .btn-main {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-main:hover {
+            background: var(--primary-dark);
+        }
+
+        .back-nav-btn {
+            background: #e2e8f0;
+            color: var(--text-main);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-nav-btn:hover {
+            background: #cbd5e1;
+        }
+
+        /* صندوق الشرح والامتحان الداخلي */
+        .lesson-container {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        }
+
+        .lesson-container h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .lesson-container p {
+            line-height: 1.8;
+            color: #334155;
+            margin-bottom: 20px;
+            white-space: pre-line;
+        }
+
+        .laws-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-right: 4px solid var(--primary);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .quiz-box {
+            background: #fdf4ff;
+            border: 1px solid #f5d0fe;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .quiz-box h4 {
+            color: #a21caf;
+            margin-bottom: 10px;
+        }
+
+        .quiz-box input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d8b4fe;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .quiz-box input:focus {
+            border-color: #a21caf;
+        }
+
+        #quiz-result {
+            margin-top: 12px;
+            font-weight: 700;
+        }
+
+        /* نوافذ النظام المخفي */
+        .modal-overlay, .crypto-panel {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content, .crypto-box {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            width: 400px;
+            max-width: 90%;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-content h3, .crypto-box h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .modal-content input, .crypto-box textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        .crypto-box textarea {
+            height: 90px;
+            resize: none;
+        }
+
+        .modal-buttons, .crypto-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-buttons button, .crypto-actions button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-confirm { background: #10b981; color: white; }
+        .btn-cancel { background: #ef4444; color: white; }
+        .close-crypto { width: 100%; background: #64748b; color: white; border: none; padding: 10px; border-radius: 8px; margin-top: 10px; cursor: pointer; font-weight: 700; }
+
+        #custom-toast {
+            display: none;
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0f172a;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            z-index: 2000;
+            font-weight: 600;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="logo" ondblclick="openSecretPanel()" title="انقر مرتين هنا للوصول المخفي">
+            <i class="fa-solid fa-graduation-cap"></i> أكاديمية النخبة
+        </div>
+        <div class="user-badge"><i class="fa-solid fa-user-graduate"></i> مسار المرحلة الثانوية</div>
+    </header>
+
+    <div class="container">
+
+        <!-- الصفحة الرئيسية (عرض المواد) -->
+        <div id="home-view">
+            <div class="platform-banner">
+                <h1>مرحباً بك في بوابتك التعليمية الشاملة</h1>
+                <p>تصفح المواد الدراسية، اقرأ الشرح المبسط، وتدرب عبر الاختبارات الفورية المصممة خصيصاً لتفوقك.</p>
+            </div>
+
+            <div class="section-title"><i class="fa-solid fa-book-open"></i> المواد المقررة</div>
+            <div class="grid-courses" id="subjects-grid">
+                <!-- يتم تعبئتها بواسطة الجافاسكريبت لضمان عمل الأزرار بدقة -->
+            </div>
+        </div>
+
+        <!-- قائمة الدروس -->
+        <div id="subject-view" style="display: none;">
+            <button class="back-nav-btn" onclick="showHome()"><i class="fa-solid fa-arrow-right"></i> العودة للمواد الرئيسية</button>
+            <div class="section-title" id="subject-category-title">الدروس</div>
+            <div class="grid-courses" id="lessons-grid"></div>
+        </div>
+
+        <!-- شاشة الدرس المنفرد والشرح والامتحان -->
+        <div id="lesson-view" style="display: none;">
+            <button class="back-nav-btn" onclick="goBackToSubject()"><i class="fa-solid fa-arrow-right"></i> العودة لقائمة الدروس</button>
+            
+            <div class="lesson-container">
+                <h2 id="lesson-title-heading">عنوان الدرس</h2>
+                <p id="lesson-explanation-text">شرح الدرس...</p>
+                
+                <h4 style="color: var(--primary); margin-bottom: 10px;"><i class="fa-solid fa-lightbulb"></i> القوانين والقواعد الأساسية:</h4>
+                <div class="laws-box">
+                    <p id="lesson-laws-text" style="margin: 0;"></p>
+                </div>
+                
+                <div class="quiz-box">
+                    <h4><i class="fa-solid fa-circle-question"></i> اختبار استيعاب سريع</h4>
+                    <p id="lesson-quiz-q" style="font-weight: 700; color: #4a044e;"></p>
+                    <input type="text" id="quiz-answer-input" placeholder="اكتب إجابتك هنا...">
+                    <button class="btn-main" onclick="submitQuiz()"><i class="fa-solid fa-paper-plane"></i> إرسال الإجابة</button>
+                    <div id="quiz-result"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- نافذة تسجيل الدخول المخفي -->
+    <div class="modal-overlay" id="secret-crypto-panel">
+        <div class="modal-content">
+            <h3>منطقة الإدارة المخفية</h3>
+            <input type="password" id="access-pass-input" placeholder="أدخل رمز التحقق...">
+            <div class="modal-buttons">
+                <button class="btn-confirm" onclick="verifyStudyAccess()">دخول</button>
+                <button class="btn-cancel" onclick="closeSecretPanel()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- لوحة التشفير السرية -->
+    <div class="crypto-panel" id="actual-crypto-panel">
+        <div class="crypto-box">
+            <h3>لوحة الرموز والبيانات</h3>
+            <textarea id="crypto-input" placeholder="اكتب النص هنا للتشفير أو فك الرموز..."></textarea>
+            <div class="crypto-actions">
+                <button class="btn-confirm" onclick="encryptText()">تشفير</button>
+                <button class="btn-confirm" onclick="decryptText()">فك الرمز</button>
+                <button class="btn-cancel" onclick="copyResult()">نسخ</button>
+            </div>
+            <textarea id="crypto-output" placeholder="النتيجة..." readonly style="margin-top: 10px;"></textarea>
+            <button class="close-crypto" onclick="closeActualCrypto()">إغلاق اللوحة</button>
+        </div>
+    </div>
+
+    <div id="custom-toast"></div>
+
+    <!-- ربط ملف الـ JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
